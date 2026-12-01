@@ -312,7 +312,7 @@ void OsReadThread::run()
     m_sending.unlock();
 
     // Check for any data in the rx buffer
-    int64_t bytesAvailable;
+    int bytesAvailable = 0;
 	  ioctl(*m_pSocket, FIONREAD, &bytesAvailable);
 
     if (bytesAvailable > 0)

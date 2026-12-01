@@ -51,7 +51,7 @@ void callback(sonar_oculus::OculusParamsConfig &config, uint32_t level) {
   salinity = config.Salinity;
   threshold = config.Threshold;
 
-  ROS_INFO("Reconfigure Request: %i %i %i %i %i", config.Mode, config.Gain,
+  ROS_INFO("Reconfigure Request: %i %i %g %i %g", config.Mode, config.Gain,
            config.Speed, config.Range, config.Salinity);
 }
 
@@ -114,8 +114,8 @@ int main(int argc, char **argv) {
   listen(sockUDP, 5);
 
   ROS_INFO("Connecting");
-  while (true) {
-    int64_t bytesAvailable;
+  while (ros::ok()) {
+    int bytesAvailable = 0;
     ioctl(sockUDP, FIONREAD, &bytesAvailable);
 
     OculusStatusMsg osm;
@@ -149,6 +149,8 @@ int main(int argc, char **argv) {
     ROS_INFO(".");
     ros::Duration(1.0).sleep();
   }
+  if (!ros::ok())
+    return 0;
 
   // Setup Sonar and messages
   // Pass the socket to the control
