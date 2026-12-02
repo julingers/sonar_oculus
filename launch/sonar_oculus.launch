@@ -21,7 +21,7 @@
     <param name="frame" type="string" value="$(arg sonar_frame)"/>
   </node>
 
-  <node if="$(arg run_viewer)" name="sonar_oculus_viewer" pkg="sonar_oculus" type="oculus_viewer.py" output="screen"/>
+  <node if="$(arg run_viewer)" name="sonar_oculus_viewer" pkg="sonar_oculus" type="oculus_viewer.py" launch-prefix="/usr/bin/python3" output="screen"/>
 
   <node if="$(arg run_writer)" name="sonar_oculus_writer" pkg="sonar_oculus" type="oculus_writer.py" output="screen"/>
 
