@@ -60,7 +60,7 @@ def ping_callback(msg):
         img = cv2.normalize(img, None, alpha=0, beta=255, norm_type=cv2.NORM_MINMAX)
         img = cv2.applyColorMap(img, cm)
         img_msg = bridge.cv2_to_imgmsg(img, encoding="bgr8")
-        img_msg.header.stamp = rospy.Time.now()
+        img_msg.header.stamp = msg.header.stamp
         img_pub.publish(img_msg) 
     else:
         generate_map_xy(msg)
@@ -76,7 +76,7 @@ def ping_callback(msg):
         img = cv2.normalize(img, None, alpha=0, beta=255, norm_type=cv2.NORM_MINMAX)
         img = cv2.applyColorMap(img, cm)
         img_msg = bridge.cv2_to_imgmsg(img, encoding="bgr8")
-        img_msg.header.stamp = rospy.Time.now()
+        img_msg.header.stamp = msg.header.stamp
         img_pub.publish(img_msg) 
 
 

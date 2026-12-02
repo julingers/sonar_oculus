@@ -165,6 +165,7 @@ install(PROGRAMS
   scripts/oculus_writer.py
   scripts/record_sonar_camera.sh
   scripts/start_sonar_camera.sh
+  scripts/sync_sonar_camera.py
   DESTINATION ${CATKIN_PACKAGE_BIN_DESTINATION}
 )
 
