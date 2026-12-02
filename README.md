@@ -38,7 +38,7 @@ Use the `sonar_oculus.launch` launch file and its arguments to control which pro
  * `run_viewer` - start the sonar viewer GUI (default=true)
  * `run_writer` - start a process that subscribes to `OculusPing`  messages and writes them to disk (under `$HOME/.ros`) as PNG files (default=false)
  * `run_ranger` - start a process that extracts range measurements based on the strongest value above a threshold and publishes them as a `sensor_msgs/LaserScan`
- * `run_rqt` - open a dynamic configuration window to set sonar parameter such as gain, range, and frequency (default=true)
+ * `run_rqt` - open a dynamic configuration window to set sonar parameter such as gain, range, and frequency (default=false)
  
 
 ### Examples

@@ -25,14 +25,14 @@
 
   <node if="$(arg run_writer)" name="sonar_oculus_writer" pkg="sonar_oculus" type="oculus_writer.py" output="screen"/>
 
-  <node if="$(arg run_ranger)" name="sonar_oculus_ranger" pkg="sonar_oculus" type="oculus_ranger.py" output="screen" respawn="true" respawn_delay="10"/>
+  <node if="$(arg run_ranger)" name="sonar_oculus_ranger" pkg="sonar_oculus" type="oculus_ranger.py" launch-prefix="/usr/bin/python3" output="screen" respawn="true" respawn_delay="10"/>
 
   <!-- <node unless="$(arg run_rqt)" name="image_view" pkg="image_view" type="image_view" output="screen"> -->
   <!--   <remap from="image" to="/sonar_oculus_node/image"/> -->
   <!-- </node> -->
 
   <!-- Open a reconfigure window for adjusting sonar properties -->
-  <node unless="$(arg run_rqt)" name="rqt_reconfigure" pkg="rqt_reconfigure" type="rqt_reconfigure"/>
+  <node if="$(arg run_rqt)" name="rqt_reconfigure" pkg="rqt_reconfigure" type="rqt_reconfigure" launch-prefix="/usr/bin/python3"/>
 
   <!-- Open RQT with Sonar image viewer and dynamic reconfigure window -->
   <!-- <node if="$(arg rqt)" name="rqt_gui" pkg="rqt_gui" type="rqt_gui" -->
